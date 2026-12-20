@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>עוד כמה מוצרים – מחירים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf3f1,#1c1416);--card:light-dark(#fff,#2a1f22);--ink:light-dark(#2b1a1f,#f6e9ec);--soft:light-dark(#8a6a72,#c9a9b1);--rose:#c4566f;--line:light-dark(#efdde0,#3d2c31);--ok:#2f8a5b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Heebo,Arial,sans-serif;overflow-x:clip;padding-bottom:110px}
+header{background:var(--rose);color:#fff;padding:28px 18px 24px}
+header div{max-width:760px;margin:auto}
+h1{font-size:34px;line-height:1.1;margin:0 0 8px;font-weight:800}
+header p{margin:0;font-size:17px;opacity:.95}
+main{max-width:760px;margin:auto;padding:16px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:16px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:12px;margin-bottom:12px}
+.c.off{opacity:.5}
+.c.done{border-color:var(--ok)}
+.ph{width:120px;height:120px;border-radius:12px;background:#fff;object-fit:contain;border:1px solid var(--line)}
+.ph.no{display:grid;place-items:center;color:#999;font-size:13px}
+.t{font-weight:700;font-size:16px;margin:0 0 4px;line-height:1.3}
+.m{font-size:13px;color:var(--soft);margin:0 0 6px}
+.q{font-size:14px;color:var(--rose);font-weight:500;margin:0 0 6px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pr{position:relative;flex:0 0 130px}
+.pr input{width:100%;font:inherit;font-size:18px;font-weight:700;padding:9px 34px 9px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:46px}
+.pr span{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--soft);font-weight:700}
+input:focus{outline:3px solid color-mix(in srgb,var(--rose) 45%,transparent);border-color:var(--rose)}
+label.x{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--soft);min-height:44px;cursor:pointer}
+label.x input{width:20px;height:20px;accent-color:var(--rose)}
+.note{width:100%;margin-top:8px;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.bar{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.bar div{max-width:760px;margin:auto;display:flex;gap:12px;align-items:center}
+.bar b{flex:1;font-size:15px}
+button{font:inherit;font-weight:700;font-size:17px;border:0;border-radius:12px;padding:12px 20px;min-height:48px;cursor:pointer}
+#send{background:#25a35a;color:#fff}
+#copy{background:var(--line);color:var(--ink)}
+#done{display:none;max-width:760px;margin:0 auto 16px;background:var(--card);border:2px solid var(--ok);border-radius:16px;padding:16px}
+#done textarea{width:100%;height:140px;font:14px/1.4 monospace;direction:rtl;margin:8px 0;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px}
+#done a{display:inline-block;background:#25a35a;color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:12px;margin-left:8px}
+h2{font-size:21px;margin:22px 0 10px;scroll-margin-top:70px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:10px 16px;border-bottom:1px solid var(--line)}
+nav a{flex:none;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;min-height:40px}
+nav small{color:var(--rose);font-weight:700}
+@media(max-width:420px){.c{grid-template-columns:92px minmax(0,1fr)}.ph{width:92px;height:92px}}
+</style>
+</head>
+<body>
+<header><div>
+<h1>עוד כמה מוצרים</h1>
+<p>תודה על המחירים הקודמים! נשארו רק אלה. רשמי מחיר ליד כל מוצר, ואם יש שאלה ורודה – עני בהערה. בסוף "שלחי בוואטסאפ".</p>
+</div></header>
+<div id="done">
+<b>ההודעה מוכנה ✔</b>
+<p style="margin:6px 0">אם וואטסאפ לא נפתח לבד, לחצי על הכפתור הירוק, או העתיקי ושלחי.</p>
+<textarea id="msg" readonly></textarea>
+<a id="wa" href="#" target="_blank" rel="noopener">פתחי וואטסאפ</a>
+<button id="copy" type="button">העתקה</button>
+</div>
+<nav id="cats"></nav><main id="list"></main>
+<div class="bar"><div><b id="cnt"></b><button id="send" type="button">שלחי בוואטסאפ</button></div></div>
+<script>
+{
+const items=[{"id": "N29", "cat": "C01", "t": "Buba | ערכת Liquid Base (5+1 מתנה)", "img": "img/N29.jpg", "n": 1, "own": true, "q": ""}, {"id": "N30", "cat": "C01", "t": "Buba | בייס צבעוני", "img": "img/N30.jpg", "n": 1, "own": true, "q": "אילו גוונים יש? אותו מחיר לכולם?"}, {"id": "N44", "cat": "C01", "t": "Kodi | Rubber Base Gel ראבר בייס", "img": "img/N44.jpg", "n": 1, "own": true, "q": "איזה גודל (מ\"ל)? יש גוונים?"}, {"id": "N45", "cat": "C03", "t": "B.PLUS | ג'ל בנייה (01 / 03 / 09 / 10 / 12)", "img": "img/N45.jpg", "n": 1, "own": true, "q": "אותו מחיר לכל המספרים?"}, {"id": "N45b", "cat": "C03", "t": "B.PLUS | Acryl Gel 50 מ\"ל", "img": "img/N45b.jpg", "n": 1, "own": true, "q": ""}, {"id": "N46", "cat": "C03", "t": "Haneen Beauty Nails | פולי ג'ל Poly Nail Gel", "img": "img/N46.jpg", "n": 1, "own": true, "q": "יש גוונים? כמה גרם?"}, {"id": "N49", "cat": "C03", "t": "ג'ל בנייה Make Beauty Happen 50 גרם", "img": "img/N49.jpg", "n": 1, "own": true, "q": "מה המותג? יש גוונים?"}, {"id": "N10", "cat": "C06", "t": "Pharm Foot | Liquid Scalpel ספריי לריכוך עור וקאלוס", "img": "img/N10.jpg", "n": 1, "own": false, "q": ""}, {"id": "N14", "cat": "C06", "t": "Pharm Foot | ערכת reCONSTRUCTOR לשיקום ציפורן", "img": "img/N14.jpg", "n": 1, "own": false, "q": ""}, {"id": "N43", "cat": "C06", "t": "Footlogix", "img": "", "n": 1, "own": false, "q": "אילו מוצרים של Footlogix את מוכרת?"}, {"id": "N16", "cat": "C07", "t": "ItalWax | שעוות פתיתים Selfie ורודה 500 גרם", "img": "img/N16.jpg", "n": 1, "own": false, "q": ""}, {"id": "N19a", "cat": "C07", "t": "Depileve | שעווה Monoi of Tahiti פחית", "img": "img/N19a.jpg", "n": 1, "own": false, "q": ""}, {"id": "N19b", "cat": "C07", "t": "Holiday | Blackwax Elastique פחית", "img": "img/N19b.jpg", "n": 1, "own": false, "q": ""}, {"id": "N18", "cat": "C07", "t": "ItalWax | שאר המוצרים (פתיתים Full Body, פתיתים זהב, בקבוק משאבה)", "img": "", "n": 1, "own": false, "q": "אילו מוצרים ובאיזה מחיר כל אחד?"}, {"id": "N27", "cat": "C05", "t": "כלים (קוצצים, פושר, פינצטה...)", "img": "", "n": 1, "own": false, "q": "אילו כלים ובאיזה מחיר כל אחד?"}, {"id": "N47", "cat": "C14", "t": "OLIERE | מוצרי שיער", "img": "img/N47.jpg", "n": 1, "own": true, "q": "אילו מוצרים ובאיזה מחיר כל אחד?"}, {"id": "N48", "cat": "C14", "t": "Lomelo | שמפו 24", "img": "img/N48.jpg", "n": 1, "own": true, "q": "כמה מ\"ל?"}];const cats=[["C01", "בייס וראבר בייס"], ["C03", "ג'ל בנייה ופולי ג'ל"], ["C06", "טיפוח כף הרגל ופדיקור"], ["C07", "שעווה והסרת שיער"], ["C05", "כלים וציוד מקצועי"], ["C14", "טיפוח שיער"]];
+const WA_NUMBER=""; 
+const KEY="haneen-prices-v2";
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const card=i=>`<article class="c" id="c-${i.id}">
+${i.img?`<img class="ph" src="${i.img}" alt="" loading="lazy">`:`<div class="ph no">אין תמונה</div>`}
+<div><p class="t">${esc(i.t)}</p>
+<p class="m">${i.id}${i.n>1?` · ${i.n} תמונות/גוונים`:""}${i.own?" · התמונה שלך":""}</p>
+${i.q?`<p class="q">${esc(i.q)}</p>`:""}
+<div class="row"><div class="pr"><input id="p-${i.id}" inputmode="decimal" placeholder="מחיר" aria-label="מחיר ${esc(i.t)}"><span>₪</span></div>
+<label class="x"><input type="checkbox" id="x-${i.id}">לא מוכרת</label></div>
+<input class="note" id="n-${i.id}" placeholder="הערה (לא חובה)" aria-label="הערה"></div></article>`;
+const groups=cats.map(([c,n])=>[c,n,items.filter(i=>i.cat===c)]).filter(g=>g[2].length);
+document.getElementById("cats").innerHTML=groups.map(([c,n,a])=>`<a href="#g-${c}">${esc(n)} <small>${a.length}</small></a>`).join("");
+document.getElementById("list").innerHTML=groups.map(([c,n,a])=>`<h2 id="g-${c}">${esc(n)}</h2>`+a.map(card).join("")).join("");
+const $=id=>document.getElementById(id);
+for(const i of items){const s=saved[i.id]||{};if(s.p)$("p-"+i.id).value=s.p;if(s.x)$("x-"+i.id).checked=true;if(s.n)$("n-"+i.id).value=s.n}
+function state(){const o={};for(const i of items){const p=$("p-"+i.id).value.trim(),x=$("x-"+i.id).checked,n=$("n-"+i.id).value.trim();if(p||x||n)o[i.id]={p,x,n}}return o}
+function refresh(){const s=state();let k=0;for(const i of items){const v=s[i.id],c=$("c-"+i.id);const ok=v&&(v.p||v.x);if(ok)k++;c.classList.toggle("done",!!(v&&v.p&&!v.x));c.classList.toggle("off",!!(v&&v.x))}
+$("cnt").textContent=`מולאו ${k} מתוך ${items.length}`;try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+document.addEventListener("input",refresh);document.addEventListener("change",refresh);refresh();
+function text(){const s=state();const L=["מחירים – סבב 2"];for(const i of items){const v=s[i.id];if(!v)continue;let l=i.id+": ";l+=v.x?"לא מוכרת":(v.p?v.p.replace(/[^\d.,]/g,"")+"₪":"—");if(v.n)l+=" | "+v.n;L.push(l)}
+const miss=items.filter(i=>!s[i.id]||(!s[i.id].p&&!s[i.id].x)).map(i=>i.id);if(miss.length)L.push("בלי מחיר: "+miss.join(", "));return L.join("\n")}
+$("send").addEventListener("click",()=>{const t=text();$("msg").value=t;const url="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(t);$("wa").href=url;$("done").style.display="block";$("done").scrollIntoView({behavior:"smooth"});try{const w=window.open(url,"_blank");if(!w)throw 0}catch(e){}});
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("msg").value);$("copy").textContent="הועתק ✔"}catch(e){$("msg").select()}});
+}
+</script>
+</body>
+</html>
